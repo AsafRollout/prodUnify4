@@ -15,5 +15,7 @@ conditions:
       - property:
           name: rox.platform
           operator: in-array
-          operands: []
+          operands:
+            - a
+            - Java
     flagValue: false
