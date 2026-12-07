@@ -1,0 +1,25 @@
+---
+apiVersion: featuremanagement.cloudbees.io/v1alpha1
+kind: flag-configuration
+
+flag: variant
+
+enabled: false
+
+stickinessProperty: rox.distinct_id
+
+defaultValue:
+  valueWrittenInCode: true
+
+conditions:
+  - allOf:
+      - property:
+          name: rox.platform
+          operator: in-array
+          operands:
+            - Java
+            - ios
+            - Browser
+            - Ruby
+    flagValue:
+      valueWrittenInCode: true
